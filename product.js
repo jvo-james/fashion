@@ -3,7 +3,6 @@
 
   const A = window.THE_SET;
   const UI = window.THE_SET_UI;
-  const holidayAssets = window.THE_SET_HOLIDAY_ASSETS || {};
   const params = new URLSearchParams(location.search);
   const product = A.findProduct(params.get('id'));
   const requiresSize = !product.sizes.includes('ONE SIZE');
@@ -40,8 +39,12 @@
           </div>
           <h1 id="product-title">${UI.escapeHTML(product.name)}</h1>
           <p class="product-style">Style ${UI.escapeHTML(product.style)}</p>
-          <div class="product-price"><strong>${A.formatPrice(product.price)}</strong>${product.compareAt ? `<s>${A.formatPrice(product.compareAt)}</s>` : ''}</div>
-          <p class="tax-note">Taxes and duties included for prototype checkout.</p>
+          <div class="set-xmas-product-price">
+            <span class="set-xmas-product-kicker">Christmas price</span>
+            <div class="product-price"><strong>${A.formatPrice(product.price)}</strong>${product.compareAt ? `<s>${A.formatPrice(product.compareAt)}</s>` : ''}<em>${product.discountPercent || 50}% OFF</em></div>
+            ${product.compareAt ? `<p class="set-xmas-saving">You save ${A.formatPrice(product.compareAt - product.price)} on this piece.</p>` : ''}
+          </div>
+          <p class="tax-note">Taxes and duties included. Your Christmas price is already applied.</p>
 
           <section class="purchase-group color-group" aria-labelledby="color-heading">
             <div class="purchase-group__heading"><h2 id="color-heading">Color: ${UI.escapeHTML(product.color)}</h2></div>
@@ -68,12 +71,6 @@
             </div>
             <button class="button button--black add-to-bag" type="button" data-add-product>Add to bag</button>
           </div>
-
-          <aside class="holiday-product-note" aria-label="Holiday gifting">
-            <img src="${holidayAssets.bauble || ''}" alt="" aria-hidden="true" loading="lazy" />
-            <div><strong>Gift it beautifully</strong><span>Find thoughtful pieces in our holiday gift edit.</span></div>
-            <a href="shop.html?category=gifts">Gift guide ${UI.ICONS.arrow}</a>
-          </aside>
 
           <button class="matching-link" type="button" data-scroll-matching>See similar stuff ${UI.ICONS.arrow}</button>
 
@@ -102,7 +99,7 @@
       </section>
 
       <div class="mobile-purchase-bar" data-mobile-purchase-bar>
-        <div><span>${UI.escapeHTML(product.name)}</span><strong>${A.formatPrice(product.price)}</strong></div>
+        <div><span>${UI.escapeHTML(product.name)}</span><strong>${A.formatPrice(product.price)} <small>· ${product.discountPercent || 50}% OFF</small></strong></div>
         <button class="button button--black" type="button" data-mobile-add>Add to bag</button>
       </div>
     `;

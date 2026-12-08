@@ -4,14 +4,6 @@
   const A = window.THE_SET;
   if (!A) throw new Error('The Set catalog failed to load.');
 
-  // Backgroundless SVG decorations from SVG Repo (CC0 individual asset pages).
-  window.THE_SET_HOLIDAY_ASSETS = {
-    garland: 'https://www.svgrepo.com/show/190606/garlands-garland.svg',
-    bauble: 'https://www.svgrepo.com/show/87701/christmas-bauble.svg',
-    star: 'https://www.svgrepo.com/show/114157/christmas-star.svg'
-  };
-  document.documentElement.classList.add('is-holiday');
-
   const STORAGE = {
     cart: 'the_set_cart_v1',
     wishlist: 'the_set_wishlist_v1',
@@ -171,15 +163,17 @@
             <img class="product-card__image product-card__image--secondary" src="${product.image2}" alt="" loading="lazy" decoding="async" />
           </a>
           ${product.badge ? `<span class="product-card__badge">${escapeHTML(product.badge)}</span>` : ''}
+          <span class="set-xmas-card-tag">${product.discountPercent || 50}% OFF</span>
           <button class="product-card__wish icon-button ${wished ? 'is-active' : ''}" type="button" data-wishlist="${product.id}" aria-pressed="${wished}" aria-label="${wished ? 'Remove from' : 'Add to'} wishlist">${ICONS.heart}</button>
           <button class="product-card__quick" type="button" data-quick-add="${product.id}" aria-label="Quick add ${escapeHTML(product.name)}">${ICONS.plus}<span>Quick add</span></button>
         </div>
         <div class="product-card__info">
           <a class="product-card__name" href="product.html?id=${product.id}">${escapeHTML(product.name)}</a>
           <p class="product-card__meta">${escapeHTML(product.color)} · ${escapeHTML(product.material)}</p>
-          <div class="product-card__price-row">
-            <span>${A.formatPrice(product.price)}</span>
+          <div class="product-card__price-row set-xmas-price-row">
+            <strong>${A.formatPrice(product.price)}</strong>
             ${product.compareAt ? `<s>${A.formatPrice(product.compareAt)}</s>` : ''}
+            <span class="set-xmas-price-caption">CHRISTMAS PRICE</span>
           </div>
         </div>
       </article>`;
@@ -188,15 +182,14 @@
   const renderHeader = () => {
     const shell = $('#site-shell');
     const announcementHidden = storageGet(STORAGE.announcement) === '1';
-    const categories = ['women', 'men', 'bags', 'shoes', 'accessories', 'jewelry', 'lifestyle', 'gifts'];
+    const categories = ['women', 'men', 'bags', 'shoes', 'accessories', 'jewelry', 'lifestyle'];
     const page = document.body.dataset.page;
     const activeCategory = new URLSearchParams(location.search).get('category');
 
     shell.innerHTML = `
       <header class="site-header ${announcementHidden ? 'site-header--no-announcement' : ''}">
         <div class="announcement" ${announcementHidden ? 'hidden' : ''}>
-          <img class="announcement__star" src="${window.THE_SET_HOLIDAY_ASSETS.star}" alt="" aria-hidden="true" />
-          <p>THE HOLIDAY EDIT IS HERE <span aria-hidden="true">·</span> THOUGHTFUL FINDS FOR EVERYONE</p>
+          <p>Free delivery on orders over $100</p>
           <button class="icon-button" type="button" data-dismiss-announcement aria-label="Dismiss announcement">${ICONS.close}</button>
         </div>
         <div class="header-bar">
@@ -212,7 +205,6 @@
             <a href="shop.html?category=shoes" class="nav-link ${activeCategory === 'shoes' ? 'is-active' : ''}" data-mega="shoes">Shoes</a>
             <a href="shop.html?category=accessories" class="nav-link ${activeCategory === 'accessories' ? 'is-active' : ''}" data-mega="accessories">Accessories</a>
             <a href="shop.html?category=lifestyle" class="nav-link ${activeCategory === 'lifestyle' ? 'is-active' : ''}" data-mega="lifestyle">Lifestyle</a>
-            <a href="shop.html?category=gifts" class="nav-link nav-link--holiday ${activeCategory === 'gifts' ? 'is-active' : ''}" data-mega="gifts">Gifts</a>
           </nav>
           <div class="header-actions">
             <button type="button" class="header-text-action" data-open-search>Search</button>
@@ -386,33 +378,28 @@
     const footer = $('#site-footer');
     footer.innerHTML = `
       <section class="newsletter-section" aria-labelledby="newsletter-title">
-        <div class="newsletter-section__copy">
-          <p class="eyebrow">A little seasonal note</p>
-          <h2 id="newsletter-title">A Little Christmas Note</h2>
-          <p>Thoughtful finds, new arrivals and a little seasonal inspiration. Only the good stuff.</p>
+        <div>
+          <p class="eyebrow">A note from The Set</p>
+          <h2 id="newsletter-title">A little Christmas note</h2>
+          <p>First word on lovely gifts, new pieces and the last of the good prices.</p>
         </div>
         <form class="newsletter-inline" data-newsletter-inline>
           <label class="sr-only" for="newsletter-email">Email address</label>
           <input id="newsletter-email" type="email" placeholder="EMAIL ADDRESS" required />
-          <button class="button button--black" type="submit">Continue ${ICONS.arrow}</button>
+          <button class="button button--black" type="submit">Count me in ${ICONS.arrow}</button>
         </form>
       </section>
       <footer class="site-footer" id="site-footer-inner">
-        <div class="footer-holiday-strip">
-          <span class="footer-holiday-strip__eyebrow">THE HOLIDAY EDIT</span>
-          <a href="shop.html?category=gifts">Find a thoughtful gift ${ICONS.arrow}</a>
-          <img src="${window.THE_SET_HOLIDAY_ASSETS.star}" alt="" aria-hidden="true" loading="lazy" />
-        </div>
         <div class="footer-grid">
           ${footerColumn('Help', ['Contact us', 'Delivery & returns', 'Track your order', 'Care', 'Book a time'])}
           ${footerColumn('About', ['About us', 'How we buy things', 'Work with us', 'Notes'])}
           ${footerColumn('Legal', ['Terms & conditions', 'Privacy', 'Cookies', 'Accessibility', 'Corporate information'])}
-          ${footerColumn('See', ['Holiday Gift Edit', 'Find a shop', 'For regulars', 'New drops', 'Old stuff'])}
+          ${footerColumn('See', ['Find a shop', 'Gifts', 'For regulars', 'New drops', 'Old stuff'])}
         </div>
         <div class="footer-bottom">
           <button class="footer-region" type="button" data-open-region>${ICONS.location}<span>Worldwide / English</span></button>
           <p>© 2026 The Set.</p>
-          <p class="footer-favorite">Good clothes. That is kind of it.</p>
+          <p class="footer-favorite">Good clothes. Lovely gifts. Merry Christmas.</p>
         </div>
       </footer>
     `;
@@ -439,7 +426,7 @@
       </button>
       <h3>${escapeHTML(title)}</h3>
       <div class="footer-group__links">
-        ${links.map((link) => `<a href="${link === 'Holiday Gift Edit' ? 'shop.html?category=gifts' : '#'}">${escapeHTML(link)}</a>`).join('')}
+        ${links.map((link) => `<a href="#">${escapeHTML(link)}</a>`).join('')}
       </div>
     </section>`;
 
@@ -498,6 +485,11 @@
       const product = A.findProduct(item.productId);
       return sum + product.price * item.quantity;
     }, 0);
+    const regularTotal = state.cart.reduce((sum, item) => {
+      const product = A.findProduct(item.productId);
+      return sum + (product.compareAt || product.price) * item.quantity;
+    }, 0);
+    const christmasSavings = Math.max(0, regularTotal - total);
 
     if (!state.cart.length) {
       host.innerHTML = `
@@ -519,6 +511,7 @@
                   <a href="product.html?id=${product.id}">${escapeHTML(product.name)}</a>
                   <p>${escapeHTML(product.color)}${item.size ? ` · Size ${escapeHTML(item.size)}` : ''}</p>
                   <strong>${A.formatPrice(product.price)}</strong>
+                  ${product.compareAt ? `<s class="set-xmas-cart-was">${A.formatPrice(product.compareAt)}</s>` : ''}
                   <div class="quantity-control quantity-control--small">
                     <button type="button" data-cart-decrease="${index}" aria-label="Decrease quantity">${ICONS.minus}</button>
                     <span>${item.quantity}</span>
@@ -529,9 +522,10 @@
               </article>`;
           }).join('')}
         </div>
-        <div class="cart-summary">
+        <div class="cart-summary set-xmas-cart-summary">
+          <div><span>Christmas savings</span><strong>−${A.formatPrice(christmasSavings)}</strong></div>
           <div><span>Subtotal</span><strong>${A.formatPrice(total)}</strong></div>
-          <p>Delivery is free over $100. Returns are simple. Taxes depend on where you live.</p>
+          <p>Your Christmas prices are already applied. Delivery is free over $100.</p>
           <button class="button button--black button--full" type="button" data-checkout>Checkout</button>
           <button class="button button--outline button--full" type="button" data-close-layer>Continue shopping</button>
         </div>`;

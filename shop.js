@@ -3,7 +3,6 @@
 
   const A = window.THE_SET;
   const UI = window.THE_SET_UI;
-  const holidayAssets = window.THE_SET_HOLIDAY_ASSETS || {};
   const params = new URLSearchParams(location.search);
   const validCategories = Object.keys(A.categories);
   const initialCategory = validCategories.includes(params.get('category')) ? params.get('category') : 'men';
@@ -71,11 +70,16 @@
         <p>${state.search ? 'Stuff that matched your search.' : collectionCopy(state.category)}</p>
       </section>
 
-      <aside class="holiday-shop-note" aria-label="Holiday gift edit">
-        <img src="${holidayAssets.star || ''}" alt="" aria-hidden="true" loading="lazy" />
-        <div><p class="eyebrow">The Set / Holiday edit</p><p>Good things to give, keep and wear all season.</p></div>
-        <a href="shop.html?category=gifts">Shop gifts ${UI.ICONS.arrow}</a>
-      </aside>
+      <section class="set-xmas-shop-banner" aria-label="Christmas sale">
+        <div class="set-xmas-shop-banner__copy">
+          <p class="set-xmas-kicker">A VERY MERRY SALE</p>
+          <h2>Give a little joy.<br /><em>Keep a little extra.</em></h2>
+          <p>Every piece is half price. Christmas favourites start at $20.</p>
+          <a href="shop.html?category=gifts" class="set-xmas-shop-banner__link">Shop gifts <span aria-hidden="true">→</span></a>
+        </div>
+        <img src="images/christmas/bells.svg" alt="" aria-hidden="true" />
+        <img src="images/christmas/holly.svg" alt="" aria-hidden="true" />
+      </section>
 
       <nav class="category-navigation" aria-label="${UI.escapeHTML(config.label)} product categories">
         <a class="${state.filters.type.size === 0 ? 'is-active' : ''}" href="shop.html?category=${state.category}" aria-current="${state.filters.type.size === 0 ? 'page' : 'false'}">View all</a>
@@ -110,14 +114,14 @@
   };
 
   const collectionCopy = (category) => ({
-    women: 'Dresses, shirts and trousers for normal days and nights out.',
-    men: 'Good jackets, knitwear and shirts. Nothing too stiff.',
-    bags: 'Good bags with room for your stuff and nice leather.',
-    shoes: 'Shoes for work, weekends and late nights.',
-    accessories: 'Little things that finish an outfit.',
-    jewelry: 'Necklaces, rings and small shiny things.',
-    lifestyle: 'Home bits we would keep around ourselves.',
-    gifts: 'Gifts that do not feel like filler.'
+    women: 'Festive dresses, easy layers and lovely pieces to wear well beyond Christmas.',
+    men: 'Good shirts, warm layers and thoughtful gifts for the ones you love.',
+    bags: 'Beautiful bags for carrying gifts, plans and all the good stuff.',
+    shoes: 'Party shoes, everyday favourites and a little extra sparkle.',
+    accessories: 'Lovely little details for stockings, outfits and thoughtful surprises.',
+    jewelry: 'Necklaces, rings and keepsakes to make their day.',
+    lifestyle: 'Cosy home bits and thoughtful gifts for slow December days.',
+    gifts: 'Thoughtful little finds, lovely surprises and gifts worth keeping.'
   }[category]);
 
   const updateCatalog = () => {

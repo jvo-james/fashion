@@ -228,7 +228,10 @@
     const id = `${category}-${serial}`;
     const seed = Math.abs(hash(id));
     const dropLabel = dropIndex === 0 ? '' : ` - Drop ${ROMAN[dropIndex]}`;
-    const price = roundMoney(style.basePrice * 0.55 + dropIndex * 15 + (styleIndex % 4) * 10);
+    const price = [20, 25, 30][(productNumber + styleIndex + dropIndex) % 3];
+    const regularPrice = price * 2;
+    const compareAt = regularPrice;
+    const discountPercent = Math.round(((compareAt - price) / compareAt) * 100);
     const badge = dropIndex === 0
       ? 'New'
       : HIGHLIGHTS[(dropIndex + styleIndex) % HIGHLIGHTS.length];
@@ -243,7 +246,10 @@
       baseName: style.name,
       drop: dropIndex + 1,
       price,
-      compareAt: productNumber % 19 === 0 ? roundMoney(price * 1.18) : null,
+      compareAt,
+      discountPercent,
+      regularPrice,
+      saleLabel: 'Christmas price',
       color: color.name,
       colorHex: color.hex,
       fit: style.fit,
