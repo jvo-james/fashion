@@ -57,9 +57,9 @@
           <span class="set-xmas-roundel">UP TO<br /><strong>50%</strong><br />OFF</span>
         </div>
         <div class="set-xmas-home-art" aria-hidden="true">
-          <img class="set-xmas-home-tree" src="images/christmas/tree-gifts.svg" alt="" />
-          <img class="set-xmas-home-holly" src="images/christmas/holly.svg" alt="" />
-          <img class="set-xmas-home-bells" src="images/christmas/bells.svg" alt="" />
+          <img class="set-xmas-home-tree" src="https://cdn.pixabay.com/photo/2018/03/02/17/54/winter-3193769_1280.png" alt="" />
+          <img class="set-xmas-home-holly" src="https://cdn.pixabay.com/photo/2017/09/11/20/45/fir-2740412_1280.png" alt="" />
+          <img class="set-xmas-home-bells" src="https://pngaz.com/media/png/a7/christmas-bells-227546.png" alt="" />
         </div>
         <div class="set-xmas-banner-bottom">MERRY LITTLE PRICES <span>·</span> GOOD CLOTHES <span>·</span> GREAT GIFTS</div>
       </section>

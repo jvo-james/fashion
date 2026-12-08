@@ -77,8 +77,8 @@
           <p>Festive savings from 20% to 50% on selected favourites, from $20.</p>
           <a href="shop.html?category=gifts" class="set-xmas-shop-banner__link">Shop gifts <span aria-hidden="true">→</span></a>
         </div>
-        <img src="images/christmas/bells.svg" alt="" aria-hidden="true" />
-        <img src="images/christmas/holly.svg" alt="" aria-hidden="true" />
+        <img src="https://cdn.pixabay.com/photo/2018/03/02/17/54/winter-3193769_1280.png" alt="" aria-hidden="true" />
+        <img src="https://cdn.pixabay.com/photo/2017/09/11/20/45/fir-2740412_1280.png" alt="" aria-hidden="true" />
       </section>
 
       <nav class="category-navigation" aria-label="${UI.escapeHTML(config.label)} product categories">
