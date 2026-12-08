@@ -3,6 +3,7 @@
 
   const A = window.THE_SET;
   const UI = window.THE_SET_UI;
+  const holidayAssets = window.THE_SET_HOLIDAY_ASSETS || {};
   const params = new URLSearchParams(location.search);
   const validCategories = Object.keys(A.categories);
   const initialCategory = validCategories.includes(params.get('category')) ? params.get('category') : 'men';
@@ -69,6 +70,12 @@
         <h1>${state.search ? `Search: “${UI.escapeHTML(state.search)}”` : UI.escapeHTML(config.label)}</h1>
         <p>${state.search ? 'Stuff that matched your search.' : collectionCopy(state.category)}</p>
       </section>
+
+      <aside class="holiday-shop-note" aria-label="Holiday gift edit">
+        <img src="${holidayAssets.star || ''}" alt="" aria-hidden="true" loading="lazy" />
+        <div><p class="eyebrow">The Set / Holiday edit</p><p>Good things to give, keep and wear all season.</p></div>
+        <a href="shop.html?category=gifts">Shop gifts ${UI.ICONS.arrow}</a>
+      </aside>
 
       <nav class="category-navigation" aria-label="${UI.escapeHTML(config.label)} product categories">
         <a class="${state.filters.type.size === 0 ? 'is-active' : ''}" href="shop.html?category=${state.category}" aria-current="${state.filters.type.size === 0 ? 'page' : 'false'}">View all</a>

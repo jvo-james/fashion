@@ -710,3 +710,246 @@ button, input, select, textarea { border-radius: 0; }
   .hero__slide:first-child { visibility: visible; opacity: 1; }
   .hero__slide img, .product-card__image, .feature-banner__media img, .category-card__image img { transform: none !important; }
 }
+
+
+/* ================================================================
+   The Set — Holiday edit
+   Seasonal details are intentionally restrained so product imagery
+   and the original fashion identity remain the focus.
+   ================================================================ */
+:root {
+  --ink: #241f1e;
+  --paper: #fffdf9;
+  --soft: #f6f1e9;
+  --soft-2: #eee7dc;
+  --muted: #766e68;
+  --line: #e3dbd0;
+  --gold: #b99a62;
+  --danger: #74283b;
+  --holiday-burgundy: #74283b;
+  --holiday-green: #1e4438;
+  --holiday-cream: #f7f1e8;
+  --holiday-gold: #c1a16a;
+}
+
+.is-holiday ::selection { background: var(--holiday-burgundy); color: #fffdf9; }
+.is-holiday :focus-visible { outline-color: var(--holiday-burgundy); }
+.is-holiday .announcement {
+  background: var(--holiday-burgundy);
+  color: #fffaf4;
+}
+.is-holiday .announcement p { letter-spacing: .17em; }
+.announcement__star {
+  width: 12px !important;
+  height: 12px;
+  object-fit: contain;
+  margin-right: 8px;
+  opacity: .9;
+  filter: brightness(0) saturate(100%) invert(86%) sepia(20%) saturate(601%) hue-rotate(354deg) brightness(91%) contrast(87%);
+}
+.is-holiday .header-bar { background: var(--paper); }
+.is-holiday .nav-link::after { background: var(--holiday-gold); }
+.is-holiday .nav-link:hover,
+.is-holiday .nav-link.is-active,
+.is-holiday .header-text-action:hover { color: var(--holiday-burgundy); }
+.is-holiday .bag-count { border-color: var(--holiday-burgundy); color: var(--holiday-burgundy); }
+.is-holiday .button--black {
+  border-color: var(--holiday-burgundy);
+  background: var(--holiday-burgundy);
+  color: #fffdf9;
+}
+.is-holiday .button--black:hover {
+  background: #fffdf9;
+  color: var(--holiday-burgundy);
+}
+.is-holiday .button--outline:hover { border-color: var(--holiday-burgundy); background: var(--holiday-burgundy); }
+.is-holiday .eyebrow { color: var(--holiday-burgundy); }
+.is-holiday .product-card__badge { background: rgba(255,253,249,.94); color: var(--holiday-burgundy); }
+.is-holiday .product-card__quick { background: rgba(116,40,59,.94); }
+.is-holiday .product-toolbar { background: rgba(255,253,249,.96); }
+.is-holiday .category-navigation .is-active,
+.is-holiday .category-navigation a:hover,
+.is-holiday .category-navigation button:hover { color: var(--holiday-burgundy); }
+.is-holiday .product-story { background: var(--holiday-cream); }
+.is-holiday .product-story__copy .eyebrow { color: var(--holiday-burgundy); }
+
+.hero--holiday .hero__content h1 {
+  max-width: 780px;
+  font-size: clamp(60px, 9vw, 148px);
+  letter-spacing: -.068em;
+}
+.holiday-hero-bauble {
+  position: absolute;
+  z-index: 2;
+  top: 16%;
+  right: clamp(24px, 8vw, 130px);
+  width: clamp(62px, 8vw, 118px) !important;
+  height: auto;
+  opacity: .9;
+  pointer-events: none;
+  filter: drop-shadow(0 7px 16px rgba(0,0,0,.18));
+}
+
+.holiday-gift-guide {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(220px, .9fr);
+  align-items: center;
+  gap: 36px;
+  min-height: 360px;
+  margin: 0 var(--gutter);
+  padding: clamp(42px, 6vw, 84px) clamp(28px, 5vw, 76px);
+  overflow: hidden;
+  background: var(--holiday-cream);
+  color: var(--ink);
+}
+.holiday-gift-guide__copy { position: relative; z-index: 1; max-width: 620px; }
+.holiday-gift-guide__copy h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(45px, 6vw, 82px);
+  font-weight: 400;
+  letter-spacing: -.05em;
+  line-height: .94;
+}
+.holiday-gift-guide__copy > p:not(.eyebrow) {
+  max-width: 450px;
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: clamp(17px, 1.6vw, 22px);
+}
+.holiday-gift-guide__ornaments { position: relative; display: grid; place-items: center; min-height: 220px; }
+.holiday-gift-guide__bauble { width: clamp(120px, 17vw, 230px) !important; height: auto; opacity: .96; }
+.holiday-gift-guide__garland { position: absolute; top: 2%; left: 0; width: clamp(100px, 12vw, 168px) !important; height: auto; opacity: .78; transform: rotate(-7deg); }
+.holiday-gift-guide__star {
+  position: absolute;
+  top: 8%;
+  right: 10%;
+  width: clamp(32px, 4vw, 54px) !important;
+  height: auto;
+  opacity: .88;
+  filter: sepia(.6) saturate(.7);
+}
+
+.holiday-shop-note {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  max-width: var(--content-max);
+  margin: 0 auto 34px;
+  padding: 17px clamp(18px, 3vw, 38px);
+  background: var(--holiday-cream);
+  color: var(--ink);
+}
+.holiday-shop-note > img { width: 34px !important; height: 34px; object-fit: contain; }
+.holiday-shop-note .eyebrow { margin: 0 0 3px; font-size: 8px; }
+.holiday-shop-note div > p:last-child { margin: 0; font-family: var(--font-display); font-size: 18px; }
+.holiday-shop-note > a,
+.holiday-product-note > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--holiday-burgundy);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.holiday-shop-note > a svg,
+.holiday-product-note > a svg { width: 15px; }
+
+.holiday-product-note {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0 20px;
+  padding: 14px 13px;
+  background: var(--holiday-cream);
+}
+.holiday-product-note > img { width: 34px !important; height: 34px; object-fit: contain; }
+.holiday-product-note > div { display: grid; gap: 3px; }
+.holiday-product-note strong { color: var(--holiday-green); font-family: var(--font-display); font-size: 17px; font-weight: 400; }
+.holiday-product-note span { color: var(--muted); font-size: 10px; line-height: 1.4; }
+
+.newsletter-section {
+  position: relative;
+  background: var(--holiday-cream);
+  border-top: 1px solid var(--line);
+}
+.newsletter-section h2 { color: var(--holiday-green); }
+.newsletter-inline input { border-color: var(--holiday-green); background: rgba(255,253,249,.8); }
+.newsletter-inline input:focus { border-color: var(--holiday-burgundy); }
+.newsletter-inline .button--black { border-color: var(--holiday-green); background: var(--holiday-green); }
+.newsletter-inline .button--black:hover { border-color: var(--holiday-green); background: transparent; color: var(--holiday-green); }
+
+.site-footer {
+  position: relative;
+  overflow: hidden;
+  border-top: 0;
+  background: var(--holiday-green);
+  color: #fffaf2;
+}
+.site-footer::after {
+  position: absolute;
+  right: -38px;
+  bottom: -56px;
+  width: 190px;
+  height: 190px;
+  border: 1px solid rgba(193,161,106,.24);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+.footer-holiday-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  max-width: var(--content-max);
+  margin: 0 auto 48px;
+  padding: 0 0 22px;
+  border-bottom: 1px solid rgba(255,250,242,.2);
+}
+.footer-holiday-strip__eyebrow { color: var(--holiday-gold); font-size: 9px; font-weight: 700; letter-spacing: .18em; }
+.footer-holiday-strip > a { display: inline-flex; align-items: center; gap: 10px; color: #fffaf2; font-family: var(--font-display); font-size: 22px; }
+.footer-holiday-strip > a svg { width: 17px; }
+.footer-holiday-strip > img { width: 32px !important; height: 32px; object-fit: contain; opacity: .8; filter: brightness(0) saturate(100%) invert(78%) sepia(25%) saturate(611%) hue-rotate(4deg) brightness(88%) contrast(85%); }
+.site-footer .footer-group h3 { color: var(--holiday-gold); }
+.site-footer .footer-group__toggle { color: #fffaf2; }
+.site-footer .footer-group__links a { color: #e5ddd1; }
+.site-footer .footer-group__links a:hover { color: #fff; }
+.site-footer .footer-bottom { border-color: rgba(255,250,242,.2); color: #d6cec2; }
+.site-footer .footer-region { color: #f8f1e8; }
+.site-footer .footer-group { border-color: rgba(255,250,242,.2); }
+
+@media (max-width: 767px) {
+  .announcement__star { width: 10px !important; margin-right: 3px; }
+  .announcement p { max-width: calc(100vw - 76px); font-size: 8px; letter-spacing: .1em; }
+  .holiday-hero-bauble { top: 12%; right: 7%; width: 62px !important; }
+  .hero--holiday .hero__content h1 { font-size: clamp(58px, 19vw, 88px); }
+  .holiday-gift-guide { grid-template-columns: 1fr; gap: 8px; min-height: 0; margin-inline: 0; padding: 54px 20px 28px; }
+  .holiday-gift-guide__ornaments { min-height: 135px; }
+  .holiday-gift-guide__bauble { width: 118px !important; }
+  .holiday-gift-guide__garland { top: 0; left: 3%; width: 88px !important; }
+  .holiday-gift-guide__star { top: 0; right: 28%; width: 32px !important; }
+  .holiday-shop-note { grid-template-columns: 28px 1fr; gap: 10px; margin: 0 8px 22px; padding: 13px; }
+  .holiday-shop-note > img { width: 27px !important; height: 27px; }
+  .holiday-shop-note div > p:last-child { font-size: 15px; }
+  .holiday-shop-note > a { grid-column: 2; }
+  .holiday-product-note { grid-template-columns: 30px 1fr; gap: 9px; }
+  .holiday-product-note > img { width: 28px !important; height: 28px; }
+  .holiday-product-note > a { grid-column: 2; }
+  .footer-holiday-strip { margin-bottom: 30px; padding-bottom: 18px; }
+  .footer-holiday-strip > a { font-size: 17px; }
+  .footer-holiday-strip > img { width: 25px !important; height: 25px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-hero-bauble, .holiday-gift-guide__ornaments, .footer-holiday-strip > img { animation: none !important; }
+}
+
+@media (min-width: 1024px) { .desktop-nav { gap: clamp(13px, 1.45vw, 25px); } .nav-link--holiday { color: var(--holiday-burgundy); } }

@@ -3,11 +3,12 @@
 
   const A = window.THE_SET;
   const UI = window.THE_SET_UI;
+  const holidayAssets = window.THE_SET_HOLIDAY_ASSETS || {};
 
   const heroSlides = [
-    { eyebrow: 'new stuff', title: 'NIGHT', subtitle: 'Black pieces for late dinners and loud music.', image: 'images/h4.webp', position: 'center 34%' },
-    { eyebrow: 'drop 02', title: 'DAY', subtitle: 'Easy clothes. Good fabric. Wear them a lot.', image: 'images/h1.webp', position: 'center 28%' },
-    { eyebrow: 'weekend', title: 'OFF DUTY', subtitle: 'Soft layers, big bags and shoes that do the job.', image: 'images/h3.webp', position: 'center 38%' }
+    { eyebrow: 'the holiday edit', title: 'HOLIDAY', subtitle: 'The pieces to wear, give and keep close.', image: 'images/h4.webp', position: 'center 34%' },
+    { eyebrow: 'thoughtful gifting', title: 'GIVE WELL', subtitle: 'Good finds for the people who make the season.', image: 'images/h1.webp', position: 'center 28%' },
+    { eyebrow: 'party season', title: 'DRESSED', subtitle: 'Good clothes for every gathering and late night.', image: 'images/h3.webp', position: 'center 38%' }
   ];
 
   const campaignImage = (url, alt) => `<img src="${url}" alt="${UI.escapeHTML(alt)}" loading="lazy" decoding="async" />`;
@@ -18,7 +19,7 @@
     const menProducts = A.productsFor('men').slice(0, 10);
 
     main.innerHTML = `
-      <section class="hero" aria-label="The Set summer campaign">
+      <section class="hero hero--holiday" aria-label="The Set holiday campaign">
         <div class="hero__slides" data-hero-slides>
           ${heroSlides.map((slide, index) => `
             <div class="hero__slide ${index === 0 ? 'is-active' : ''}" data-hero-slide="${index}" style="--hero-position:${slide.position}">
@@ -35,6 +36,7 @@
               </div>
             </div>`).join('')}
         </div>
+        <img class="holiday-hero-bauble" src="${holidayAssets.bauble || ''}" alt="" aria-hidden="true" />
         <div class="hero__controls">
           <div class="hero__progress" aria-hidden="true">
             ${heroSlides.map((_, index) => `<button type="button" class="${index === 0 ? 'is-active' : ''}" data-hero-goto="${index}" tabindex="-1"><span></span></button>`).join('')}
@@ -61,6 +63,20 @@
           <button class="rail-arrow rail-arrow--next" type="button" data-rail-next aria-label="Next products">${UI.ICONS.arrow}</button>
         </div>
         <div class="section-cta"><a class="text-link" href="shop.html?category=women">See everything ${UI.ICONS.arrow}</a></div>
+      </section>
+
+      <section class="holiday-gift-guide" aria-labelledby="holiday-gift-guide-title">
+        <div class="holiday-gift-guide__copy">
+          <p class="eyebrow">A little something for everyone</p>
+          <h2 id="holiday-gift-guide-title">The art of giving well.</h2>
+          <p>Thoughtful pieces, small luxuries and good things worth wrapping up.</p>
+          <a class="button button--black" href="shop.html?category=gifts">Explore the gift edit ${UI.ICONS.arrow}</a>
+        </div>
+        <div class="holiday-gift-guide__ornaments" aria-hidden="true">
+          <img class="holiday-gift-guide__garland" src="${holidayAssets.garland || ''}" alt="" loading="lazy" />
+          <img class="holiday-gift-guide__bauble" src="${holidayAssets.bauble || ''}" alt="" loading="lazy" />
+          <img class="holiday-gift-guide__star" src="${holidayAssets.star || ''}" alt="" loading="lazy" />
+        </div>
       </section>
 
       <section class="feature-banner feature-banner--women" aria-labelledby="women-campaign-title">

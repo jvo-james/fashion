@@ -3,6 +3,7 @@
 
   const A = window.THE_SET;
   const UI = window.THE_SET_UI;
+  const holidayAssets = window.THE_SET_HOLIDAY_ASSETS || {};
   const params = new URLSearchParams(location.search);
   const product = A.findProduct(params.get('id'));
   const requiresSize = !product.sizes.includes('ONE SIZE');
@@ -67,6 +68,12 @@
             </div>
             <button class="button button--black add-to-bag" type="button" data-add-product>Add to bag</button>
           </div>
+
+          <aside class="holiday-product-note" aria-label="Holiday gifting">
+            <img src="${holidayAssets.bauble || ''}" alt="" aria-hidden="true" loading="lazy" />
+            <div><strong>Gift it beautifully</strong><span>Find thoughtful pieces in our holiday gift edit.</span></div>
+            <a href="shop.html?category=gifts">Gift guide ${UI.ICONS.arrow}</a>
+          </aside>
 
           <button class="matching-link" type="button" data-scroll-matching>See similar stuff ${UI.ICONS.arrow}</button>
 

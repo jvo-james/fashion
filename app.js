@@ -4,6 +4,14 @@
   const A = window.THE_SET;
   if (!A) throw new Error('The Set catalog failed to load.');
 
+  // Backgroundless SVG decorations from SVG Repo (CC0 individual asset pages).
+  window.THE_SET_HOLIDAY_ASSETS = {
+    garland: 'https://www.svgrepo.com/show/190606/garlands-garland.svg',
+    bauble: 'https://www.svgrepo.com/show/87701/christmas-bauble.svg',
+    star: 'https://www.svgrepo.com/show/114157/christmas-star.svg'
+  };
+  document.documentElement.classList.add('is-holiday');
+
   const STORAGE = {
     cart: 'the_set_cart_v1',
     wishlist: 'the_set_wishlist_v1',
@@ -187,7 +195,8 @@
     shell.innerHTML = `
       <header class="site-header ${announcementHidden ? 'site-header--no-announcement' : ''}">
         <div class="announcement" ${announcementHidden ? 'hidden' : ''}>
-          <p>Free delivery on orders over $100</p>
+          <img class="announcement__star" src="${window.THE_SET_HOLIDAY_ASSETS.star}" alt="" aria-hidden="true" />
+          <p>THE HOLIDAY EDIT IS HERE <span aria-hidden="true">·</span> THOUGHTFUL FINDS FOR EVERYONE</p>
           <button class="icon-button" type="button" data-dismiss-announcement aria-label="Dismiss announcement">${ICONS.close}</button>
         </div>
         <div class="header-bar">
@@ -203,6 +212,7 @@
             <a href="shop.html?category=shoes" class="nav-link ${activeCategory === 'shoes' ? 'is-active' : ''}" data-mega="shoes">Shoes</a>
             <a href="shop.html?category=accessories" class="nav-link ${activeCategory === 'accessories' ? 'is-active' : ''}" data-mega="accessories">Accessories</a>
             <a href="shop.html?category=lifestyle" class="nav-link ${activeCategory === 'lifestyle' ? 'is-active' : ''}" data-mega="lifestyle">Lifestyle</a>
+            <a href="shop.html?category=gifts" class="nav-link nav-link--holiday ${activeCategory === 'gifts' ? 'is-active' : ''}" data-mega="gifts">Gifts</a>
           </nav>
           <div class="header-actions">
             <button type="button" class="header-text-action" data-open-search>Search</button>
@@ -376,10 +386,10 @@
     const footer = $('#site-footer');
     footer.innerHTML = `
       <section class="newsletter-section" aria-labelledby="newsletter-title">
-        <div>
-          <p class="eyebrow">Email</p>
-          <h2 id="newsletter-title">Come say hi</h2>
-          <p>A few emails when something new goes up. That is it.</p>
+        <div class="newsletter-section__copy">
+          <p class="eyebrow">A little seasonal note</p>
+          <h2 id="newsletter-title">A Little Christmas Note</h2>
+          <p>Thoughtful finds, new arrivals and a little seasonal inspiration. Only the good stuff.</p>
         </div>
         <form class="newsletter-inline" data-newsletter-inline>
           <label class="sr-only" for="newsletter-email">Email address</label>
@@ -388,11 +398,16 @@
         </form>
       </section>
       <footer class="site-footer" id="site-footer-inner">
+        <div class="footer-holiday-strip">
+          <span class="footer-holiday-strip__eyebrow">THE HOLIDAY EDIT</span>
+          <a href="shop.html?category=gifts">Find a thoughtful gift ${ICONS.arrow}</a>
+          <img src="${window.THE_SET_HOLIDAY_ASSETS.star}" alt="" aria-hidden="true" loading="lazy" />
+        </div>
         <div class="footer-grid">
           ${footerColumn('Help', ['Contact us', 'Delivery & returns', 'Track your order', 'Care', 'Book a time'])}
           ${footerColumn('About', ['About us', 'How we buy things', 'Work with us', 'Notes'])}
           ${footerColumn('Legal', ['Terms & conditions', 'Privacy', 'Cookies', 'Accessibility', 'Corporate information'])}
-          ${footerColumn('See', ['Find a shop', 'Gifts', 'For regulars', 'New drops', 'Old stuff'])}
+          ${footerColumn('See', ['Holiday Gift Edit', 'Find a shop', 'For regulars', 'New drops', 'Old stuff'])}
         </div>
         <div class="footer-bottom">
           <button class="footer-region" type="button" data-open-region>${ICONS.location}<span>Worldwide / English</span></button>
@@ -424,7 +439,7 @@
       </button>
       <h3>${escapeHTML(title)}</h3>
       <div class="footer-group__links">
-        ${links.map((link) => `<a href="#">${escapeHTML(link)}</a>`).join('')}
+        ${links.map((link) => `<a href="${link === 'Holiday Gift Edit' ? 'shop.html?category=gifts' : '#'}">${escapeHTML(link)}</a>`).join('')}
       </div>
     </section>`;
 
