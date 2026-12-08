@@ -154,7 +154,7 @@
 
   const productCard = (product, options = {}) => {
     const serial = Number.parseInt(String(product.id).split('-').pop(), 10) || 0;
-    const flair = serial % 4 === 0 ? ` set-xmas-card--${['holly', 'baubles', 'bells'][(Math.floor(serial / 4)) % 3]}` : '';
+    const flair = serial % 3 !== 1 ? ` set-xmas-card--${['holly', 'baubles', 'bells'][serial % 3]}` : '';
     const density = options.compact ? ' product-card--compact' : '';
     return `
       <article class="product-card${density}${flair}" data-product-id="${product.id}">
