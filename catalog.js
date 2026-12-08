@@ -229,9 +229,10 @@
     const seed = Math.abs(hash(id));
     const dropLabel = dropIndex === 0 ? '' : ` - Drop ${ROMAN[dropIndex]}`;
     const price = [20, 25, 30][(productNumber + styleIndex + dropIndex) % 3];
-    const regularPrice = price * 2;
-    const compareAt = regularPrice;
-    const discountPercent = Math.round(((compareAt - price) / compareAt) * 100);
+    const discountLevels = [20, 25, 30, 35, 40, 50];
+    const discountPercent = discountLevels[seed % discountLevels.length];
+    const compareAt = Number((price / (1 - discountPercent / 100)).toFixed(2));
+    const regularPrice = compareAt;
     const badge = dropIndex === 0
       ? 'New'
       : HIGHLIGHTS[(dropIndex + styleIndex) % HIGHLIGHTS.length];
@@ -335,7 +336,8 @@
       return new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency: 'USD',
-        maximumFractionDigits: 0
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
       }).format(value);
     },
 

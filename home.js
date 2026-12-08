@@ -49,7 +49,7 @@
         <div class="set-xmas-home-banner__copy">
           <p class="set-xmas-kicker">THE SET CHRISTMAS SHOP</p>
           <h2 id="set-xmas-home-title">Good things.<br />Wrapped up.</h2>
-          <p>Lovely pieces, thoughtful gifts and half-price Christmas favourites from $20.</p>
+          <p>Lovely pieces and thoughtful gifts, with Christmas savings from 20% to 50%.</p>
           <div class="set-xmas-home-actions">
             <a class="button button--light" href="shop.html?category=gifts">Shop the gift shop</a>
             <a class="button button--ghost-light" href="shop.html">See the Christmas sale</a>

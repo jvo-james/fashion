@@ -47,7 +47,7 @@
 
     const announcement = header.querySelector('.announcement p');
     if (announcement) {
-      announcement.textContent = 'HALF-PRICE CHRISTMAS SALE  ·  PIECES FROM $20  ·  EVERY PIECE 50% OFF';
+      announcement.textContent = 'BELLS ARE RINGING  ·  CHRISTMAS SAVINGS UP TO 50%  ·  FINDS FROM $20';
     }
 
     const nav = header.querySelector('.desktop-nav');
@@ -63,11 +63,11 @@
     if (!header.querySelector('.set-xmas-header-garland')) {
       header.prepend(image('set-xmas-header-garland', 'garland.svg'));
     }
-    if (!header.querySelector('.set-xmas-header-baubles-left')) {
+    if (!header.querySelector('.set-xmas-header-hanger')) {
       header.append(
-        image('set-xmas-header-baubles set-xmas-header-baubles-left', 'ornaments.svg'),
-        image('set-xmas-header-baubles set-xmas-header-baubles-right', 'ornaments.svg'),
-        image('set-xmas-header-bells', 'bells.svg')
+        image('set-xmas-header-hanger set-xmas-header-hanger--bells', 'bells.svg'),
+        image('set-xmas-header-hanger set-xmas-header-hanger--ornaments', 'ornaments.svg'),
+        image('set-xmas-header-hanger set-xmas-header-hanger--holly', 'holly.svg')
       );
     }
   };
@@ -92,8 +92,26 @@
   const dressProduct = () => {
     const panel = document.querySelector('.purchase-panel');
     const price = panel?.querySelector('.set-xmas-product-price');
-    if (!panel || !price || panel.querySelector('.set-xmas-gift-note')) return;
+    const gallery = document.querySelector('.product-gallery');
+    const storyImage = document.querySelector('.product-story__image');
 
+    if (panel && !panel.querySelector('.set-xmas-product-holly')) {
+      panel.append(
+        image('set-xmas-product-holly', 'holly.svg'),
+        image('set-xmas-product-bells', 'bells.svg')
+      );
+    }
+
+    if (gallery) {
+      gallery.querySelector('.product-gallery__item:first-child')?.classList.add('set-xmas-gallery-holly');
+      gallery.querySelector('.product-gallery__item:last-of-type')?.classList.add('set-xmas-gallery-bells');
+    }
+
+    if (storyImage && !storyImage.querySelector('.set-xmas-story-holly')) {
+      storyImage.append(image('set-xmas-story-holly', 'holly.svg'));
+    }
+
+    if (!panel || !price || panel.querySelector('.set-xmas-gift-note')) return;
     const note = document.createElement('div');
     note.className = 'set-xmas-gift-note';
     note.innerHTML = '<span class="set-xmas-gift-note__seal">GIFT<br>READY</span><p><strong>A lovely one to unwrap.</strong><span>Christmas prices are already included. No code needed.</span></p>';
@@ -127,7 +145,9 @@
     addSnow();
   };
 
-  if (document.readyState === 'loading') {
+  // The shared shell and page content are rendered by earlier DOM-ready handlers.
+  // Waiting here ensures the decorations attach after those elements exist.
+  if (document.readyState === 'loading' || (!document.querySelector('.site-header') && document.querySelector('#site-shell'))) {
     document.addEventListener('DOMContentLoaded', boot, { once: true });
   } else {
     boot();

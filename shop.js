@@ -74,7 +74,7 @@
         <div class="set-xmas-shop-banner__copy">
           <p class="set-xmas-kicker">A VERY MERRY SALE</p>
           <h2>Give a little joy.<br /><em>Keep a little extra.</em></h2>
-          <p>Every piece is half price. Christmas favourites start at $20.</p>
+          <p>Festive savings from 20% to 50% on selected favourites, from $20.</p>
           <a href="shop.html?category=gifts" class="set-xmas-shop-banner__link">Shop gifts <span aria-hidden="true">→</span></a>
         </div>
         <img src="images/christmas/bells.svg" alt="" aria-hidden="true" />

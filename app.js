@@ -153,18 +153,17 @@
   };
 
   const productCard = (product, options = {}) => {
-    const wished = state.wishlist.includes(product.id);
+    const serial = Number.parseInt(String(product.id).split('-').pop(), 10) || 0;
+    const flair = serial % 4 === 0 ? ` set-xmas-card--${['holly', 'baubles', 'bells'][(Math.floor(serial / 4)) % 3]}` : '';
     const density = options.compact ? ' product-card--compact' : '';
     return `
-      <article class="product-card${density}" data-product-id="${product.id}">
+      <article class="product-card${density}${flair}" data-product-id="${product.id}">
         <div class="product-card__media">
           <a href="product.html?id=${product.id}" class="product-card__image-link" aria-label="${escapeHTML(product.name)}">
             <img class="product-card__image product-card__image--primary" src="${product.image}" alt="${escapeHTML(product.name)} in ${escapeHTML(product.color)}" loading="lazy" decoding="async" />
             <img class="product-card__image product-card__image--secondary" src="${product.image2}" alt="" loading="lazy" decoding="async" />
           </a>
-          ${product.badge ? `<span class="product-card__badge">${escapeHTML(product.badge)}</span>` : ''}
-          <span class="set-xmas-card-tag">${product.discountPercent || 50}% OFF</span>
-          <button class="product-card__wish icon-button ${wished ? 'is-active' : ''}" type="button" data-wishlist="${product.id}" aria-pressed="${wished}" aria-label="${wished ? 'Remove from' : 'Add to'} wishlist">${ICONS.heart}</button>
+          <span class="set-xmas-card-tag set-xmas-card-tag--${product.discountPercent}" aria-label="${product.discountPercent}% Christmas discount">${product.discountPercent}% OFF</span>
           <button class="product-card__quick" type="button" data-quick-add="${product.id}" aria-label="Quick add ${escapeHTML(product.name)}">${ICONS.plus}<span>Quick add</span></button>
         </div>
         <div class="product-card__info">

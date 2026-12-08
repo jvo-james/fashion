@@ -745,3 +745,236 @@ body.set-christmas .mobile-nav a { border-bottom-color: rgba(139,106,57,.22); co
   .set-xmas-snowflake, .set-xmas-banner-lights { animation: none !important; }
   .set-xmas-gift-card img, body.set-christmas .product-card__image { transition: none !important; }
 }
+
+
+/* ================================================================
+   Extra Christmas finishing — hanging ornaments, card corners and product trim.
+   All artwork is transparent and pointer-free; header pieces stay in the bar margins.
+   ================================================================ */
+.set-xmas-header-garland {
+  z-index: 1;
+  top: -5px;
+  height: clamp(48px, 5.2vw, 70px);
+  opacity: .98;
+}
+.set-xmas-header-hanger {
+  position: absolute;
+  z-index: 8;
+  top: -3px;
+  height: 42px;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 2px 3px rgba(28, 26, 18, .2));
+}
+.set-xmas-header-hanger--bells {
+  left: 7px;
+  width: 43px;
+  height: 42px;
+}
+.set-xmas-header-hanger--ornaments {
+  right: 43px;
+  width: 37px;
+  height: 42px;
+  transform: rotate(5deg);
+}
+.set-xmas-header-hanger--holly {
+  top: -4px;
+  right: 86px;
+  width: 58px;
+  height: 40px;
+  transform: rotate(-8deg);
+}
+
+/* Product cards get a little gift-shop personality, not extra UI clutter. */
+body.set-christmas .product-card {
+  position: relative;
+  isolation: isolate;
+  border-bottom-color: rgba(149, 112, 62, .35);
+}
+body.set-christmas .product-card__media {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(184, 148, 88, .24);
+}
+body.set-christmas .product-card__badge,
+body.set-christmas .product-card__wish { display: none !important; }
+.set-xmas-card--holly .product-card__media::before,
+.set-xmas-card--baubles .product-card__media::before,
+.set-xmas-card--bells .product-card__media::before {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  content: "";
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: drop-shadow(0 3px 4px rgba(40, 28, 15, .12));
+}
+.set-xmas-card--holly .product-card__media::before {
+  top: -5px;
+  right: -5px;
+  width: 102px;
+  height: 69px;
+  background-image: url("images/christmas/holly.svg");
+  transform: rotate(5deg);
+}
+.set-xmas-card--baubles .product-card__media::before {
+  top: -15px;
+  left: -15px;
+  width: 82px;
+  height: 82px;
+  background-image: url("images/christmas/ornaments.svg");
+  transform: rotate(-9deg);
+}
+.set-xmas-card--bells .product-card__media::before {
+  bottom: -12px;
+  left: -9px;
+  width: 92px;
+  height: 82px;
+  background-image: url("images/christmas/bells.svg");
+  transform: rotate(-7deg);
+}
+.set-xmas-card--holly .product-card__media::after,
+.set-xmas-card--baubles .product-card__media::after,
+.set-xmas-card--bells .product-card__media::after {
+  position: absolute;
+  z-index: 1;
+  inset: 7px;
+  border: 1px solid rgba(232, 203, 145, .58);
+  content: "";
+  pointer-events: none;
+}
+.set-xmas-card-tag {
+  z-index: 5;
+  min-width: 61px;
+  min-height: 61px;
+  border-width: 2px;
+  border-style: solid;
+  border-color: #f5dca4;
+  box-shadow: 0 4px 13px rgba(42, 19, 23, .22);
+}
+.set-xmas-card-tag--20 { background: #16452f; border-radius: 9px 50% 50% 50%; transform: rotate(-7deg); }
+.set-xmas-card-tag--25 { background: #b18a47; color: #fffdf5; border-radius: 50% 8px 50% 50%; transform: rotate(7deg); }
+.set-xmas-card-tag--30 { background: #8b2639; border-radius: 50%; transform: rotate(-5deg); }
+.set-xmas-card-tag--35 { background: #174b35; border-style: dashed; border-radius: 50%; transform: rotate(8deg); }
+.set-xmas-card-tag--40 { background: #a82d40; border-radius: 8px 50% 8px 50%; transform: rotate(-8deg); }
+.set-xmas-card-tag--50 { background: #641728; border-radius: 50%; outline: 1px dashed #e4c17d; outline-offset: -6px; transform: rotate(6deg); }
+
+/* Product detail: a holly crown above the buying information and tiny gallery accents. */
+body.set-christmas .purchase-panel { position: sticky; isolation: isolate; }
+.set-xmas-product-holly,
+.set-xmas-product-bells {
+  position: absolute;
+  z-index: 0;
+  top: -4px;
+  height: 46px;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: .9;
+}
+.set-xmas-product-holly { right: 8px; width: 92px; }
+.set-xmas-product-bells { left: 8px; width: 46px; opacity: .75; }
+body.set-christmas .purchase-panel__topline,
+body.set-christmas .purchase-panel > h1,
+body.set-christmas .purchase-panel > .product-style,
+body.set-christmas .purchase-panel > .set-xmas-product-price,
+body.set-christmas .purchase-panel > .tax-note,
+body.set-christmas .purchase-panel > .purchase-group,
+body.set-christmas .purchase-panel > .stock-row,
+body.set-christmas .purchase-panel > .purchase-actions,
+body.set-christmas .purchase-panel > .matching-link,
+body.set-christmas .purchase-panel > .service-rows,
+body.set-christmas .purchase-panel > .set-xmas-gift-note {
+  position: relative;
+  z-index: 1;
+}
+body.set-christmas .set-xmas-product-price {
+  position: relative;
+  overflow: visible;
+  padding-right: 76px;
+}
+.set-xmas-product-price::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 7px;
+  background:
+    radial-gradient(circle at 8px 4px, #f7d88e 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 28px 4px, #b92d43 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 48px 4px, #5a8b59 0 2.5px, transparent 3.5px);
+  background-size: 60px 7px;
+  content: "";
+  pointer-events: none;
+}
+.set-xmas-product-price::after {
+  position: absolute;
+  top: -22px;
+  right: -13px;
+  width: 69px;
+  height: 62px;
+  background: url("images/christmas/ornaments.svg") center / contain no-repeat;
+  content: "";
+  pointer-events: none;
+  opacity: .83;
+}
+.set-xmas-gallery-holly::after,
+.set-xmas-gallery-bells::after {
+  position: absolute;
+  z-index: 2;
+  width: 83px;
+  height: 66px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  content: "";
+  pointer-events: none;
+  filter: drop-shadow(0 3px 5px rgba(25, 20, 13, .2));
+}
+.set-xmas-gallery-holly::after {
+  top: 0;
+  right: 0;
+  background-image: url("images/christmas/holly.svg");
+}
+.set-xmas-gallery-bells::after {
+  right: 0;
+  bottom: 0;
+  background-image: url("images/christmas/bells.svg");
+  transform: rotate(-6deg);
+}
+body.set-christmas .product-story { position: relative; overflow: hidden; }
+body.set-christmas .product-story__image { position: relative; overflow: hidden; }
+.set-xmas-story-holly {
+  position: absolute;
+  z-index: 2;
+  right: -10px;
+  bottom: -14px;
+  width: clamp(105px, 13vw, 170px);
+  height: auto;
+  pointer-events: none;
+  opacity: .88;
+  filter: drop-shadow(0 4px 7px rgba(0,0,0,.18));
+}
+
+@media (max-width: 1100px) {
+  .set-xmas-header-hanger--holly { display: none; }
+}
+@media (max-width: 767px) {
+  .set-xmas-header-hanger--bells {
+    top: 0;
+    left: 3px;
+    width: 31px;
+    height: 34px;
+  }
+  .set-xmas-header-hanger--ornaments,
+  .set-xmas-header-hanger--holly { display: none; }
+  .set-xmas-header-garland { top: -3px; height: 42px; }
+  body.set-christmas .set-xmas-product-price { padding-right: 64px; }
+  .set-xmas-product-price::after { width: 58px; height: 52px; top: -18px; right: -9px; }
+  .set-xmas-product-holly { width: 72px; }
+  .set-xmas-product-bells { width: 36px; }
+  .set-xmas-gallery-holly::after,
+  .set-xmas-gallery-bells::after { width: 65px; height: 54px; }
+}
