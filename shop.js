@@ -70,17 +70,6 @@
         <p>${state.search ? 'Stuff that matched your search.' : collectionCopy(state.category)}</p>
       </section>
 
-      <section class="set-xmas-shop-banner" aria-label="Christmas sale">
-        <div class="set-xmas-shop-banner__copy">
-          <p class="set-xmas-kicker">A VERY MERRY SALE</p>
-          <h2>Give a little joy.<br /><em>Keep a little extra.</em></h2>
-          <p>Festive savings from 20% to 50% on selected favourites, from $20.</p>
-          <a href="shop.html?category=gifts" class="set-xmas-shop-banner__link">Shop gifts <span aria-hidden="true">→</span></a>
-        </div>
-        <img src="https://cdn.pixabay.com/photo/2018/03/02/17/54/winter-3193769_1280.png" alt="" aria-hidden="true" />
-        <img src="https://cdn.pixabay.com/photo/2017/09/11/20/45/fir-2740412_1280.png" alt="" aria-hidden="true" />
-      </section>
-
       <nav class="category-navigation" aria-label="${UI.escapeHTML(config.label)} product categories">
         <a class="${state.filters.type.size === 0 ? 'is-active' : ''}" href="shop.html?category=${state.category}" aria-current="${state.filters.type.size === 0 ? 'page' : 'false'}">View all</a>
         ${config.types.map((type) => `<button type="button" class="${state.filters.type.has(type) ? 'is-active' : ''}" data-category-type="${UI.escapeHTML(type)}">${UI.escapeHTML(type)}</button>`).join('')}
@@ -114,14 +103,14 @@
   };
 
   const collectionCopy = (category) => ({
-    women: 'Festive dresses, easy layers and lovely pieces to wear well beyond Christmas.',
-    men: 'Good shirts, warm layers and thoughtful gifts for the ones you love.',
-    bags: 'Beautiful bags for carrying gifts, plans and all the good stuff.',
-    shoes: 'Party shoes, everyday favourites and a little extra sparkle.',
-    accessories: 'Lovely little details for stockings, outfits and thoughtful surprises.',
-    jewelry: 'Necklaces, rings and keepsakes to make their day.',
-    lifestyle: 'Cosy home bits and thoughtful gifts for slow December days.',
-    gifts: 'Thoughtful little finds, lovely surprises and gifts worth keeping.'
+    women: 'Dresses, shirts and trousers for normal days and nights out.',
+    men: 'Good jackets, knitwear and shirts. Nothing too stiff.',
+    bags: 'Good bags with room for your stuff and nice leather.',
+    shoes: 'Shoes for work, weekends and late nights.',
+    accessories: 'Little things that finish an outfit.',
+    jewelry: 'Necklaces, rings and small shiny things.',
+    lifestyle: 'Home bits we would keep around ourselves.',
+    gifts: 'Gifts that do not feel like filler.'
   }[category]);
 
   const updateCatalog = () => {

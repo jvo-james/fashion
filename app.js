@@ -153,26 +153,25 @@
   };
 
   const productCard = (product, options = {}) => {
-    const serial = Number.parseInt(String(product.id).split('-').pop(), 10) || 0;
-    const flair = serial % 3 !== 1 ? ` set-xmas-card--${['holly', 'baubles', 'bells'][serial % 3]}` : '';
+    const wished = state.wishlist.includes(product.id);
     const density = options.compact ? ' product-card--compact' : '';
     return `
-      <article class="product-card${density}${flair}" data-product-id="${product.id}">
+      <article class="product-card${density}" data-product-id="${product.id}">
         <div class="product-card__media">
           <a href="product.html?id=${product.id}" class="product-card__image-link" aria-label="${escapeHTML(product.name)}">
             <img class="product-card__image product-card__image--primary" src="${product.image}" alt="${escapeHTML(product.name)} in ${escapeHTML(product.color)}" loading="lazy" decoding="async" />
             <img class="product-card__image product-card__image--secondary" src="${product.image2}" alt="" loading="lazy" decoding="async" />
           </a>
-          <span class="set-xmas-card-tag set-xmas-card-tag--${product.discountPercent}" aria-label="${product.discountPercent}% Christmas discount">${product.discountPercent}% OFF</span>
+          ${product.badge ? `<span class="product-card__badge">${escapeHTML(product.badge)}</span>` : ''}
+          <button class="product-card__wish icon-button ${wished ? 'is-active' : ''}" type="button" data-wishlist="${product.id}" aria-pressed="${wished}" aria-label="${wished ? 'Remove from' : 'Add to'} wishlist">${ICONS.heart}</button>
           <button class="product-card__quick" type="button" data-quick-add="${product.id}" aria-label="Quick add ${escapeHTML(product.name)}">${ICONS.plus}<span>Quick add</span></button>
         </div>
         <div class="product-card__info">
           <a class="product-card__name" href="product.html?id=${product.id}">${escapeHTML(product.name)}</a>
           <p class="product-card__meta">${escapeHTML(product.color)} · ${escapeHTML(product.material)}</p>
-          <div class="product-card__price-row set-xmas-price-row">
-            <strong>${A.formatPrice(product.price)}</strong>
+          <div class="product-card__price-row">
+            <span>${A.formatPrice(product.price)}</span>
             ${product.compareAt ? `<s>${A.formatPrice(product.compareAt)}</s>` : ''}
-            <span class="set-xmas-price-caption">CHRISTMAS PRICE</span>
           </div>
         </div>
       </article>`;
@@ -181,7 +180,7 @@
   const renderHeader = () => {
     const shell = $('#site-shell');
     const announcementHidden = storageGet(STORAGE.announcement) === '1';
-    const categories = ['women', 'men', 'bags', 'shoes', 'accessories', 'jewelry', 'lifestyle'];
+    const categories = ['women', 'men', 'bags', 'shoes', 'accessories', 'jewelry', 'lifestyle', 'gifts'];
     const page = document.body.dataset.page;
     const activeCategory = new URLSearchParams(location.search).get('category');
 
@@ -378,14 +377,14 @@
     footer.innerHTML = `
       <section class="newsletter-section" aria-labelledby="newsletter-title">
         <div>
-          <p class="eyebrow">A note from The Set</p>
-          <h2 id="newsletter-title">A little Christmas note</h2>
-          <p>First word on lovely gifts, new pieces and the last of the good prices.</p>
+          <p class="eyebrow">Email</p>
+          <h2 id="newsletter-title">Come say hi</h2>
+          <p>A few emails when something new goes up. That is it.</p>
         </div>
         <form class="newsletter-inline" data-newsletter-inline>
           <label class="sr-only" for="newsletter-email">Email address</label>
           <input id="newsletter-email" type="email" placeholder="EMAIL ADDRESS" required />
-          <button class="button button--black" type="submit">Count me in ${ICONS.arrow}</button>
+          <button class="button button--black" type="submit">Continue ${ICONS.arrow}</button>
         </form>
       </section>
       <footer class="site-footer" id="site-footer-inner">
@@ -398,7 +397,7 @@
         <div class="footer-bottom">
           <button class="footer-region" type="button" data-open-region>${ICONS.location}<span>Worldwide / English</span></button>
           <p>© 2026 The Set.</p>
-          <p class="footer-favorite">Good clothes. Lovely gifts. Merry Christmas.</p>
+          <p class="footer-favorite">Good clothes. That is kind of it.</p>
         </div>
       </footer>
     `;
@@ -484,11 +483,6 @@
       const product = A.findProduct(item.productId);
       return sum + product.price * item.quantity;
     }, 0);
-    const regularTotal = state.cart.reduce((sum, item) => {
-      const product = A.findProduct(item.productId);
-      return sum + (product.compareAt || product.price) * item.quantity;
-    }, 0);
-    const christmasSavings = Math.max(0, regularTotal - total);
 
     if (!state.cart.length) {
       host.innerHTML = `
@@ -510,7 +504,6 @@
                   <a href="product.html?id=${product.id}">${escapeHTML(product.name)}</a>
                   <p>${escapeHTML(product.color)}${item.size ? ` · Size ${escapeHTML(item.size)}` : ''}</p>
                   <strong>${A.formatPrice(product.price)}</strong>
-                  ${product.compareAt ? `<s class="set-xmas-cart-was">${A.formatPrice(product.compareAt)}</s>` : ''}
                   <div class="quantity-control quantity-control--small">
                     <button type="button" data-cart-decrease="${index}" aria-label="Decrease quantity">${ICONS.minus}</button>
                     <span>${item.quantity}</span>
@@ -521,10 +514,9 @@
               </article>`;
           }).join('')}
         </div>
-        <div class="cart-summary set-xmas-cart-summary">
-          <div><span>Christmas savings</span><strong>−${A.formatPrice(christmasSavings)}</strong></div>
+        <div class="cart-summary">
           <div><span>Subtotal</span><strong>${A.formatPrice(total)}</strong></div>
-          <p>Your Christmas prices are already applied. Delivery is free over $100.</p>
+          <p>Delivery is free over $100. Returns are simple. Taxes depend on where you live.</p>
           <button class="button button--black button--full" type="button" data-checkout>Checkout</button>
           <button class="button button--outline button--full" type="button" data-close-layer>Continue shopping</button>
         </div>`;

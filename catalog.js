@@ -228,11 +228,7 @@
     const id = `${category}-${serial}`;
     const seed = Math.abs(hash(id));
     const dropLabel = dropIndex === 0 ? '' : ` - Drop ${ROMAN[dropIndex]}`;
-    const price = [20, 25, 30][(productNumber + styleIndex + dropIndex) % 3];
-    const discountLevels = [20, 25, 30, 35, 40, 50];
-    const discountPercent = discountLevels[seed % discountLevels.length];
-    const compareAt = Number((price / (1 - discountPercent / 100)).toFixed(2));
-    const regularPrice = compareAt;
+    const price = roundMoney(style.basePrice * 0.55 + dropIndex * 15 + (styleIndex % 4) * 10);
     const badge = dropIndex === 0
       ? 'New'
       : HIGHLIGHTS[(dropIndex + styleIndex) % HIGHLIGHTS.length];
@@ -247,10 +243,7 @@
       baseName: style.name,
       drop: dropIndex + 1,
       price,
-      compareAt,
-      discountPercent,
-      regularPrice,
-      saleLabel: 'Christmas price',
+      compareAt: productNumber % 19 === 0 ? roundMoney(price * 1.18) : null,
       color: color.name,
       colorHex: color.hex,
       fit: style.fit,
@@ -336,8 +329,7 @@
       return new Intl.NumberFormat('en-US', {
         style: 'currency',
         currency: 'USD',
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 2
+        maximumFractionDigits: 0
       }).format(value);
     },
 
